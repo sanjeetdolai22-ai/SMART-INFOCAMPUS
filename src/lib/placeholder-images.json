@@ -1,4 +1,22 @@
-
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "event-1",
+      "description": "Students collaborating at a hackathon.",
+      "imageUrl": "https://picsum.photos/seed/event1/600/400",
+      "imageHint": "hackathon students"
+    },
+    {
+      "id": "event-2",
+      "description": "A lecturer presenting in an auditorium.",
+      "imageUrl": "https://picsum.photos/seed/event2/600/400",
+      "imageHint": "lecture presentation"
+    },
+    {
+      "id": "event-3",
+      "description": "People enjoying an outdoor music festival.",
+      "imageUrl": "https://picsum.photos/seed/event3/600/400",
+      "imageHint": "music festival"
+    }
+  ]
 }
