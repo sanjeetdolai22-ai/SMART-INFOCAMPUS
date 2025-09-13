@@ -133,10 +133,12 @@ const QuickLinkButton = ({
 }) => (
   <button
     onClick={onClick}
-    className="flex flex-col items-center justify-center gap-2 rounded-lg border bg-card p-4 text-center transition-all hover:shadow-md hover:-translate-y-1"
+    className="group relative flex flex-col items-center justify-center gap-2 rounded-lg border bg-card p-4 text-center transition-all hover:shadow-lg hover:-translate-y-1 overflow-hidden"
   >
-    <div className="rounded-full bg-primary/10 p-3">
-      <Icon className="size-6 text-primary" />
+    <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+    <div className="absolute bottom-0 left-0 h-1 w-0 bg-primary transition-all duration-300 group-hover:w-full"></div>
+    <div className="rounded-full bg-primary/10 p-4 transition-colors group-hover:bg-primary/20">
+      <Icon className="size-8 text-primary transition-transform group-hover:scale-110" />
     </div>
     <span className="text-sm font-medium">{label}</span>
   </button>
@@ -154,20 +156,20 @@ const DashboardView = ({ setActiveView }: { setActiveView: (view: ActiveView) =>
 
     <Notifications />
 
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
       <QuickLinkButton onClick={() => setActiveView('qa')} icon={Bot} label="AI Assistant" />
       <QuickLinkButton onClick={() => setActiveView('map')} icon={Map} label="Campus Map" />
       <QuickLinkButton onClick={() => setActiveView('report')} icon={ShieldAlert} label="Report Issue" />
       <QuickLinkButton onClick={() => setActiveView('faq')} icon={HelpCircle} label="FAQ" />
     </div>
 
-    <Card>
-      <CardHeader>
+    <Card className="overflow-hidden">
+      <CardHeader className="bg-primary/5">
         <CardTitle className="flex items-center gap-2">
           <Star className="text-primary" /> For You
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-0">
         <Recommendations />
       </CardContent>
     </Card>
