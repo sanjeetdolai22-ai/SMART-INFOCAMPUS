@@ -1,3 +1,23 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "event-1",
+      "description": "University hackathon event with students coding on laptops.",
+      "imageUrl": "https://picsum.photos/seed/event1/600/400",
+      "imageHint": "hackathon code"
+    },
+    {
+      "id": "event-2",
+      "description": "A guest lecture on AI with a presenter on stage.",
+      "imageUrl": "https://picsum.photos/seed/event2/600/400",
+      "imageHint": "lecture presentation"
+    },
+    {
+      "id": "event-3",
+      "description": "A vibrant outdoor music festival on a university campus.",
+      "imageUrl": "https://picsum.photos/seed/event3/600/400",
+      "imageHint": "music festival"
+    }
+  ]
 }
