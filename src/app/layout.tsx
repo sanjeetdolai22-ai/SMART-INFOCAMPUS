@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Campus Buddy',
+  title: 'INFOCAMPUS',
   description: 'Your smart campus assistant',
 };
 

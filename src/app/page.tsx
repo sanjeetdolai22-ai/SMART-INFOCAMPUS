@@ -70,7 +70,7 @@ export default function Home() {
   };
 
   const getPageTitle = () => {
-    return navItems.find((item) => item.id === activeView)?.label || "Dashboard";
+    return "INFOCAMPUS";
   };
 
   return (
@@ -127,7 +127,7 @@ const DashboardView = () => (
   <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
     <Card className="lg:col-span-2">
       <CardHeader>
-        <CardTitle>Welcome to Campus Buddy!</CardTitle>
+        <CardTitle>Welcome to INFOCAMPUS!</CardTitle>
       </CardHeader>
       <CardContent>
         <p className="text-muted-foreground">
