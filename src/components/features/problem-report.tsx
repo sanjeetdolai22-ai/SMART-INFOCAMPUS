@@ -153,7 +153,7 @@ export default function ProblemReport() {
                 </FormItem>
               )}
             />
-            <Button type="submit" disabled={isPending} className="bg-accent hover:bg-accent/90">
+            <Button type="submit" disabled={isPending}>
               {isPending ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />

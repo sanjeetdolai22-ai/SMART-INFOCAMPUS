@@ -14,16 +14,16 @@ export default function Notifications() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 pt-0">
-        <Alert className="relative bg-accent/50 border-accent">
-          <Megaphone className="h-4 w-4 !text-accent-foreground" />
-          <AlertTitle className="text-accent-foreground">Campus Alert</AlertTitle>
-          <AlertDescription className="text-accent-foreground/80">
+        <Alert className="relative bg-primary/10 border-primary/20">
+          <Megaphone className="h-4 w-4 !text-primary" />
+          <AlertTitle className="text-primary">Campus Alert</AlertTitle>
+          <AlertDescription className="text-primary/80">
             The main library will be closed this weekend for scheduled maintenance. Online resources will remain available.
           </AlertDescription>
           <Button
             variant="ghost"
             size="icon"
-            className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 text-accent-foreground/80 hover:text-accent-foreground"
+            className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 text-primary/80 hover:text-primary"
             onClick={() => setIsVisible(false)}
           >
             <X className="h-4 w-4" />

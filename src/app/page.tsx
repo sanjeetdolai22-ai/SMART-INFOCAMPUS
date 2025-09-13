@@ -53,7 +53,7 @@ export default function Home() {
   const renderView = () => {
     switch (activeView) {
       case "dashboard":
-        return <DashboardView />;
+        return <DashboardView setActiveView={setActiveView} />;
       case "qa":
         return <CampusQnA />;
       case "map":
@@ -65,7 +65,7 @@ export default function Home() {
       case "faq":
         return <Faq />;
       default:
-        return <DashboardView />;
+        return <DashboardView setActiveView={setActiveView} />;
     }
   };
 
@@ -80,8 +80,7 @@ export default function Home() {
           <div className="flex items-center gap-2 p-2">
             <CampusBuddyIcon className="size-8 text-primary" />
             <div className="flex flex-col">
-              <span className="font-headline text-lg font-bold">Campus</span>
-              <span className="text-sm text-muted-foreground -mt-1">Buddy</span>
+              <span className="font-headline text-lg font-bold text-primary">InfoCampus</span>
             </div>
           </div>
         </SidebarHeader>
@@ -104,9 +103,11 @@ export default function Home() {
       </Sidebar>
       <SidebarInset>
         <div className="flex h-full flex-col">
-          <header className="sticky top-0 z-10 flex h-16 items-center justify-center border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8 relative">
-            <h1 className="font-headline text-4xl font-bold text-center">{getPageTitle()}</h1>
-            <div className="absolute right-4 sm:right-6 lg:right-8">
+          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+            <h1 className="text-xl font-semibold">
+              {navItems.find(item => item.id === activeView)?.label}
+            </h1>
+            <div className="flex items-center gap-4">
               <Avatar>
                 <AvatarImage src="https://picsum.photos/seed/user/100/100" />
                 <AvatarFallback>U</AvatarFallback>
@@ -114,7 +115,6 @@ export default function Home() {
             </div>
           </header>
           <main className="flex-1 overflow-y-auto bg-secondary/50">
-            <Notifications />
             <div className="p-4 sm:p-6 lg:p-8">{renderView()}</div>
           </main>
         </div>
@@ -123,31 +123,53 @@ export default function Home() {
   );
 }
 
-const DashboardView = () => (
-  <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-    <Card className="lg:col-span-2">
-      <CardHeader>
-        <CardTitle>Welcome to INFOCAMPUS!</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground">
-          Your one-stop solution for navigating campus life. Ask questions, find
-          your way around, discover events, and report issues, all in one
-          place. Use the navigation on the left to get started.
-        </p>
-      </CardContent>
-    </Card>
+const QuickLinkButton = ({
+  onClick,
+  icon: Icon,
+  label
+}: {
+  onClick: () => void;
+  icon: React.ElementType;
+  label: string;
+}) => (
+  <button
+    onClick={onClick}
+    className="flex flex-col items-center justify-center gap-2 rounded-lg border bg-card p-4 text-center transition-all hover:shadow-md hover:-translate-y-1"
+  >
+    <div className="rounded-full bg-primary/10 p-3">
+      <Icon className="size-6 text-primary" />
+    </div>
+    <span className="text-sm font-medium">{label}</span>
+  </button>
+);
+
+
+const DashboardView = ({ setActiveView }: { setActiveView: (view: ActiveView) => void }) => (
+  <div className="space-y-8">
+    <div>
+      <h1 className="text-3xl font-bold">Welcome to INFOCAMPUS!</h1>
+      <p className="text-muted-foreground">
+        Your one-stop solution for navigating campus life.
+      </p>
+    </div>
+
+    <Notifications />
+
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <QuickLinkButton onClick={() => setActiveView('qa')} icon={Bot} label="AI Assistant" />
+      <QuickLinkButton onClick={() => setActiveView('map')} icon={Map} label="Campus Map" />
+      <QuickLinkButton onClick={() => setActiveView('report')} icon={ShieldAlert} label="Report Issue" />
+      <QuickLinkButton onClick={() => setActiveView('faq')} icon={HelpCircle} label="FAQ" />
+    </div>
+
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <BookOpen className="text-primary" /> Quick Links
+          <Star className="text-primary" /> For You
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-2">
-        <a href="#" className="text-primary hover:underline">Library Portal</a>
-        <a href="#" className="text-primary hover:underline">Course Catalog</a>
-        <a href="#" className="text-primary hover:underline">Campus Dining</a>
-        <a href="#" className="text-primary hover:underline">Student Services</a>
+      <CardContent>
+        <Recommendations />
       </CardContent>
     </Card>
   </div>
