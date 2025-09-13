@@ -104,12 +104,14 @@ export default function Home() {
       </Sidebar>
       <SidebarInset>
         <div className="flex h-full flex-col">
-          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
-            <h1 className="font-headline text-xl font-bold">{getPageTitle()}</h1>
-            <Avatar>
-              <AvatarImage src="https://picsum.photos/seed/user/100/100" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
+          <header className="sticky top-0 z-10 flex h-16 items-center justify-center border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8 relative">
+            <h1 className="font-headline text-4xl font-bold text-center">{getPageTitle()}</h1>
+            <div className="absolute right-4 sm:right-6 lg:right-8">
+              <Avatar>
+                <AvatarImage src="https://picsum.photos/seed/user/100/100" />
+                <AvatarFallback>U</AvatarFallback>
+              </Avatar>
+            </div>
           </header>
           <main className="flex-1 overflow-y-auto bg-secondary/50">
             <Notifications />
