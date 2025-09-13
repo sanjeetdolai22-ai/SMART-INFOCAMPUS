@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { Calendar, Pin } from "lucide-react";
 
 import {
@@ -19,13 +18,8 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { recommendedEvents } from "@/lib/data";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Recommendations() {
-  const findImage = (imageId: string) => {
-    return PlaceHolderImages.find((img) => img.id === imageId)?.imageUrl;
-  };
-
   return (
     <div className="p-6">
       <Carousel
@@ -36,26 +30,15 @@ export default function Recommendations() {
         className="w-full"
       >
         <CarouselContent>
-          {recommendedEvents.map((event, index) => (
+          {recommendedEvents.map((event) => (
             <CarouselItem key={event.id} className="md:basis-1/2 lg:basis-1/3">
               <div className="p-1 h-full">
                 <Card className="flex flex-col h-full overflow-hidden">
-                  <CardHeader className="p-0">
-                     <div className="relative w-full aspect-[16/9] overflow-hidden">
-                      <Image
-                        src={findImage(event.imageId) || `https://picsum.photos/seed/${event.id}/400/225`}
-                        alt={event.name}
-                        fill
-                        style={{ objectFit: 'cover' }}
-                        data-ai-hint="event campus"
-                      />
-                    </div>
-                  </CardHeader>
-                  <CardContent className="flex-grow p-6">
+                  <CardHeader>
                     <CardTitle className="text-lg">{event.name}</CardTitle>
-                    <CardDescription className="mt-2 text-sm">{event.description}</CardDescription>
-                  </CardContent>
-                  <CardFooter className="flex-col items-start gap-4 p-6 pt-0">
+                    <CardDescription>{event.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex-grow pt-0">
                     <div>
                       <div className="flex items-center text-sm text-muted-foreground">
                         <Calendar className="mr-2 h-4 w-4" />
@@ -66,6 +49,8 @@ export default function Recommendations() {
                         <span>{event.location}</span>
                       </div>
                     </div>
+                  </CardContent>
+                  <CardFooter>
                     <Badge variant={
                       event.category === 'Academic' ? 'default' :
                       event.category === 'Social' ? 'secondary' :
