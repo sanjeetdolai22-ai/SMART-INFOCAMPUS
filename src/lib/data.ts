@@ -18,6 +18,28 @@ export const campusInformation = `
 - **Hours:** Mon-Fri 6 AM - 11 PM, Sat-Sun 8 AM - 8 PM
 - **Facilities:** Weight room, cardio machines, basketball courts, swimming pool.
 
+## Class Schedules
+- Class schedules for the current semester are available on the student portal.
+- Course registration for the upcoming semester begins on a staggered basis according to class year. Check the registrar's website for specific dates.
+- Final exam schedules are posted mid-semester.
+
+## Campus Facilities
+- **Dining Halls:** The main dining hall is located in the Student Union. Satellite cafes are present in the Library and Engineering Building.
+- **Bookstore:** Located in the Student Union, offering textbooks, supplies, and university merchandise.
+- **Computer Labs:** Available in the Library (24/7 access), Engineering Building, and Arts & Sciences building.
+
+## Administrative Procedures
+
+### Registration
+- Course registration is done online via the student portal.
+- Add/drop period is the first week of classes.
+- A meeting with an academic advisor is required before registration for freshmen.
+
+### Financial Aid
+- The Financial Aid office is in the Administration Building, 2nd Floor.
+- FAFSA and other financial aid application deadlines are published on the university website.
+- Walk-in appointments are available Mon-Fri, 10 AM - 4 PM.
+
 ## Campus Policies
 
 ### Parking
