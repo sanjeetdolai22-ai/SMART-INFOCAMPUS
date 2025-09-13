@@ -151,7 +151,7 @@ const QuickLinkButton = ({
 const DashboardView = ({ setActiveView }: { setActiveView: (view: ActiveView) => void }) => (
   <div className="space-y-8">
     <div className="text-center">
-      <h1 className="text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary via-pink-500 to-orange-500">SMART INFOCAMPUS</h1>
+      <h1 className="animate-text-gradient bg-gradient-to-r from-primary via-pink-500 to-orange-500 bg-[200%_auto] bg-clip-text text-5xl font-bold tracking-tight text-transparent">SMART INFOCAMPUS</h1>
       <p className="mt-2 text-lg text-muted-foreground">
         Your one-stop solution for navigating campus life.
       </p>
