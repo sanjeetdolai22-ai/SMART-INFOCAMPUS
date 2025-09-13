@@ -7,7 +7,6 @@ import {
   LayoutGrid,
   Map,
   ShieldAlert,
-  Star,
   User,
 } from "lucide-react";
 import {
@@ -24,7 +23,6 @@ import { CampusBuddyIcon } from "@/components/icons";
 import Notifications from "@/components/features/notifications";
 import CampusQnA from "@/components/features/campus-qna";
 import CampusMap from "@/components/features/campus-map";
-import Recommendations from "@/components/features/recommendations";
 import ProblemReport from "@/components/features/problem-report";
 import Faq from "@/components/features/faq";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -34,7 +32,6 @@ type ActiveView =
   | "dashboard"
   | "qa"
   | "map"
-  | "recommendations"
   | "report"
   | "faq";
 
@@ -42,7 +39,6 @@ const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
   { id: "qa", label: "AI Assistant", icon: Bot },
   { id: "map", label: "Campus Map", icon: Map },
-  { id: "recommendations", label: "For You", icon: Star },
   { id: "report", label: "Report Issue", icon: ShieldAlert },
   { id: "faq", label: "FAQ", icon: HelpCircle },
 ];
@@ -58,8 +54,6 @@ export default function Home() {
         return <CampusQnA />;
       case "map":
         return <CampusMap />;
-      case "recommendations":
-        return <Recommendations />;
       case "report":
         return <ProblemReport />;
       case "faq":
@@ -165,16 +159,5 @@ const DashboardView = ({ setActiveView }: { setActiveView: (view: ActiveView) =>
       <QuickLinkButton onClick={() => setActiveView('report')} icon={ShieldAlert} label="Report Issue" />
       <QuickLinkButton onClick={() => setActiveView('faq')} icon={HelpCircle} label="FAQ" />
     </div>
-
-    <Card className="overflow-hidden">
-      <CardHeader className="bg-primary/5">
-        <CardTitle className="flex items-center gap-2">
-          <Star className="text-primary" /> For You
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-0">
-        <Recommendations />
-      </CardContent>
-    </Card>
   </div>
 );
