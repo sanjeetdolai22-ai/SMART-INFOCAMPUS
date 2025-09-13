@@ -8,7 +8,7 @@ import {
   Map,
   ShieldAlert,
   Star,
-  BookOpen,
+  User,
 } from "lucide-react";
 import {
   SidebarProvider,
@@ -28,7 +28,7 @@ import Recommendations from "@/components/features/recommendations";
 import ProblemReport from "@/components/features/problem-report";
 import Faq from "@/components/features/faq";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 type ActiveView =
   | "dashboard"
@@ -108,10 +108,9 @@ export default function Home() {
               {navItems.find(item => item.id === activeView)?.label}
             </h1>
             <div className="flex items-center gap-4">
-              <Avatar>
-                <AvatarImage src="https://picsum.photos/seed/user/100/100" />
-                <AvatarFallback>U</AvatarFallback>
-              </Avatar>
+              <Button variant="ghost" size="icon">
+                <User />
+              </Button>
             </div>
           </header>
           <main className="flex-1 overflow-y-auto bg-secondary/50">
@@ -146,9 +145,9 @@ const QuickLinkButton = ({
 
 const DashboardView = ({ setActiveView }: { setActiveView: (view: ActiveView) => void }) => (
   <div className="space-y-8">
-    <div>
-      <h1 className="text-3xl font-bold">Welcome to INFOCAMPUS!</h1>
-      <p className="text-muted-foreground">
+    <div className="text-center">
+      <h1 className="text-5xl font-bold tracking-tight">INFOCAMPUS</h1>
+      <p className="mt-2 text-lg text-muted-foreground">
         Your one-stop solution for navigating campus life.
       </p>
     </div>

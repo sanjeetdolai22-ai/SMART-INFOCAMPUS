@@ -7,7 +7,7 @@ import { campusInformation } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -110,7 +110,6 @@ export default function CampusQnA() {
                 </div>
                  {message.sender === "user" && (
                   <Avatar className="size-8 border">
-                    <AvatarImage src="https://picsum.photos/seed/user/100/100" />
                     <AvatarFallback><User className="size-5" /></AvatarFallback>
                   </Avatar>
                 )}

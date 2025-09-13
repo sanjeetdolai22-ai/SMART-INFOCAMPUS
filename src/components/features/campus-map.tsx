@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { MapPin } from "lucide-react";
 
 import {
@@ -20,15 +19,8 @@ export default function CampusMap() {
         <CardTitle>Interactive Campus Map</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="relative w-full overflow-hidden rounded-lg border">
-          <Image
-            src="https://picsum.photos/seed/campusmap/1200/800"
-            alt="Campus Map"
-            width={1200}
-            height={800}
-            className="h-auto w-full"
-            data-ai-hint="map campus"
-          />
+        <div className="relative w-full overflow-hidden rounded-lg border aspect-[4/3] bg-muted flex items-center justify-center">
+           <div className="text-muted-foreground">Campus Map Area</div>
           {campusMapPOIs.map((poi) => (
             <Popover key={poi.id}>
               <PopoverTrigger asChild>
