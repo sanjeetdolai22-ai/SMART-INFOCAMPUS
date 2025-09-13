@@ -104,9 +104,12 @@ export default function Home() {
       <SidebarInset>
         <div className="flex h-full flex-col">
           <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
-            <h1 className="text-xl font-semibold">
-              {navItems.find(item => item.id === activeView)?.label}
-            </h1>
+            <div className="flex items-center gap-2">
+              <CampusBuddyIcon className="size-8 text-primary" />
+              <h1 className="text-xl font-semibold">
+                {navItems.find(item => item.id === activeView)?.label}
+              </h1>
+            </div>
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="icon">
                 <User />
