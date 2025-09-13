@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import {
   Bot,
+  CalendarDays,
   HelpCircle,
   LayoutGrid,
   Map,
@@ -25,6 +26,7 @@ import CampusQnA from "@/components/features/campus-qna";
 import CampusMap from "@/components/features/campus-map";
 import ProblemReport from "@/components/features/problem-report";
 import Faq from "@/components/features/faq";
+import Schedules from "@/components/features/schedules";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -33,11 +35,13 @@ type ActiveView =
   | "qa"
   | "map"
   | "report"
-  | "faq";
+  | "faq"
+  | "schedules";
 
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
   { id: "qa", label: "AI Assistant", icon: Bot },
+  { id: "schedules", label: "Schedules", icon: CalendarDays },
   { id: "map", label: "Campus Map", icon: Map },
   { id: "report", label: "Report Issue", icon: ShieldAlert },
   { id: "faq", label: "FAQ", icon: HelpCircle },
@@ -52,6 +56,8 @@ export default function Home() {
         return <DashboardView setActiveView={setActiveView} />;
       case "qa":
         return <CampusQnA />;
+      case "schedules":
+        return <Schedules />;
       case "map":
         return <CampusMap />;
       case "report":
@@ -153,8 +159,9 @@ const DashboardView = ({ setActiveView }: { setActiveView: (view: ActiveView) =>
 
     <Notifications />
 
-    <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-6 md:grid-cols-5">
       <QuickLinkButton onClick={() => setActiveView('qa')} icon={Bot} label="AI Assistant" />
+      <QuickLinkButton onClick={() => setActiveView('schedules')} icon={CalendarDays} label="Schedules" />
       <QuickLinkButton onClick={() => setActiveView('map')} icon={Map} label="Campus Map" />
       <QuickLinkButton onClick={() => setActiveView('report')} icon={ShieldAlert} label="Report Issue" />
       <QuickLinkButton onClick={() => setActiveView('faq')} icon={HelpCircle} label="FAQ" />

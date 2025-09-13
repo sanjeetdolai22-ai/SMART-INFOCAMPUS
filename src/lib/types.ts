@@ -24,3 +24,13 @@ export type RecommendedEvent = {
     category: "Academic" | "Social" | "Sports";
     imageId: string;
 };
+
+export type ClassSchedule = {
+    id: number;
+    courseName: string;
+    courseCode: string;
+    time: string;
+    day: string;
+    location: string;
+    instructor: string;
+};

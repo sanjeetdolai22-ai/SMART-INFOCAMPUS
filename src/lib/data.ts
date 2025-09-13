@@ -1,4 +1,4 @@
-import type { Faq, CampusMapPOI, RecommendedEvent } from './types';
+import type { Faq, CampusMapPOI, RecommendedEvent, ClassSchedule } from './types';
 
 export const campusInformation = `
 ## Campus Resources
@@ -168,5 +168,44 @@ export const recommendedEvents: RecommendedEvent[] = [
         location: "The Great Lawn",
         category: "Social",
         imageId: "event-3",
+    }
+];
+
+export const classSchedules: ClassSchedule[] = [
+    {
+        id: 1,
+        courseName: "Introduction to AI",
+        courseCode: "CS101",
+        time: "10:00 AM - 11:30 AM",
+        day: "Monday, Wednesday",
+        location: "Hall A",
+        instructor: "Dr. Alan Turing"
+    },
+    {
+        id: 2,
+        courseName: "Data Structures",
+        courseCode: "CS201",
+        time: "1:00 PM - 2:30 PM",
+        day: "Monday, Wednesday",
+        location: "Hall B",
+        instructor: "Dr. Ada Lovelace"
+    },
+    {
+        id: 3,
+        courseName: "Web Development",
+        courseCode: "CS301",
+        time: "10:00 AM - 11:30 AM",
+        day: "Tuesday, Thursday",
+        location: "Lab 1",
+        instructor: "Dr. Tim Berners-Lee"
+    },
+    {
+        id: 4,
+        courseName: "Operating Systems",
+        courseCode: "CS351",
+        time: "3:00 PM - 4:30 PM",
+        day: "Tuesday, Thursday",
+        location: "Hall C",
+        instructor: "Dr. Linus Torvalds"
     }
 ];
