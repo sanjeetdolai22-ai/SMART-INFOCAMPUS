@@ -92,6 +92,21 @@ export const faqs: Faq[] = [
     question: "Are there vegetarian options at the dining hall?",
     answer: "Yes, all campus dining halls offer a variety of vegetarian and vegan options daily. You can check the daily menu online.",
   },
+  {
+    id: 6,
+    question: "What are the gym's hours?",
+    answer: "The Gym & Recreation Center is open Mon-Fri 6 AM - 11 PM, and Sat-Sun 8 AM - 8 PM.",
+  },
+  {
+    id: 7,
+    question: "How do I register for classes?",
+    answer: "Course registration is done online via the student portal. The add/drop period is the first week of classes. Freshmen must meet with an academic advisor before registering.",
+  },
+  {
+    id: 8,
+    question: "Where is the Financial Aid office?",
+    answer: "The Financial Aid office is in the Administration Building, 2nd Floor. Walk-in appointments are available Mon-Fri, 10 AM - 4 PM.",
+  }
 ];
 
 export const campusMapPOIs: CampusMapPOI[] = [
@@ -209,3 +224,4 @@ export const classSchedules: ClassSchedule[] = [
         instructor: "Dr. Linus Torvalds"
     }
 ];
+
