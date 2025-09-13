@@ -64,7 +64,7 @@ export default function Home() {
   };
 
   const getPageTitle = () => {
-    return "INFOCAMPUS";
+    return "SMART INFOCAMPUS";
   };
 
   return (
@@ -74,7 +74,7 @@ export default function Home() {
           <div className="flex items-center gap-2 p-2">
             <CampusBuddyIcon className="size-8" />
             <div className="flex flex-col">
-              <span className="font-headline text-lg font-bold text-primary">InfoCampus</span>
+              <span className="font-headline text-lg font-bold text-primary">Smart InfoCampus</span>
             </div>
           </div>
         </SidebarHeader>
@@ -145,7 +145,7 @@ const QuickLinkButton = ({
 const DashboardView = ({ setActiveView }: { setActiveView: (view: ActiveView) => void }) => (
   <div className="space-y-8">
     <div className="text-center">
-      <h1 className="text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary via-pink-500 to-orange-500">INFOCAMPUS</h1>
+      <h1 className="text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary via-pink-500 to-orange-500">SMART INFOCAMPUS</h1>
       <p className="mt-2 text-lg text-muted-foreground">
         Your one-stop solution for navigating campus life.
       </p>
